@@ -21,6 +21,7 @@ package com.glencoesoftware.omero.ms.image.region;
 import com.glencoesoftware.omero.zarr.ZarrPixelBuffer;
 import com.glencoesoftware.omero.zarr.ZarrPixelsService;
 
+import dev.zarr.zarrjava.core.Attributes;
 import dev.zarr.zarrjava.ZarrException;
 
 import java.awt.Point;
@@ -548,10 +549,10 @@ public class ShapeMaskRequestHandler {
 
             Map<String, Object> rootGroupAttributes =
                     pixelBuffer.getRootGroupAttributes();
-            List<Map<String, String>> datasets = pixelBuffer.getDatasets();
+            List<Attributes> datasets = pixelBuffer.getDatasets();
             int[][] chunks = pixelBuffer.getChunks();
             int resolutionLevel = 0;
-            for (Map<String, String> dataset : datasets) {
+            for (Attributes dataset : datasets) {
                 JsonObject datasetAsJson = new JsonObject();
                 datasetAsJson.put("path", dataset.get("path"));
                 JsonArray chunksize = new JsonArray();

@@ -18,9 +18,9 @@
 
 package com.glencoesoftware.omero.ms.image.region;
 
+import com.glencoesoftware.omero.zarr.ZarrNodeProvider;
 import com.glencoesoftware.omero.zarr.ZarrPixelBuffer;
 import com.glencoesoftware.omero.zarr.ZarrPixelsService;
-import com.glencoesoftware.omero.zarr.ZarrStore;
 
 import java.io.File;
 import java.io.IOException;
@@ -410,13 +410,8 @@ public class ImageDataRequestHandlerTest {
                 PIXELS_SIZE_Y, PIXELS_SIZE_X, PIX_TYPE_STR, RES_LVL_COUNT);
         pixelBuffer = new ZarrPixelBuffer((ome.model.core.Pixels)
                 new IceMapper().reverse(image.getPrimaryPixels()),
-                new ZarrStore(output.resolve("0").toString()), 1024, 1024,
-                Caffeine.newBuilder()
-                    .maximumSize(0)
-                    .buildAsync(ZarrPixelsService::getZarrMetadata),
-                Caffeine.newBuilder()
-                    .maximumSize(0)
-                    .buildAsync(ZarrPixelsService::getZarrArray));
+                output.resolve("0").toUri(), 1024, 1024,
+                new ZarrNodeProvider(0));
     }
 
     @Before
