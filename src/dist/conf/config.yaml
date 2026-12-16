@@ -42,8 +42,9 @@ omero.server:
 omero.web:
     session_cookie_name: "sessionid"
 
-# Size of the worker pool (defaults to CPUs x 2)
-#worker_pool_size: 8
+# Size of the worker pool
+# Defaults to twice the number of processors or 32, whichever is the smallest
+# worker_pool_size: 8
 
 # Configuration for HTTP tracing
 # If enabled is true but no zipkin-url is provided, spans will be logged
